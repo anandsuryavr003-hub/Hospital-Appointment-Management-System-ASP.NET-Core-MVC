@@ -1,0 +1,29 @@
+﻿@model Core_Project.Models.Appointment
+
+<h2>Book Appointment</h2>
+
+<form method="post" asp-action="BookAppointment_Click" asp-controller="BookAppointment">
+    >
+    <input type="hidden" asp-for="Doctor_ID" />
+
+    <div class="form-group">
+        <label>Slot Time</label>
+        <input type="text" asp-for="SlotTime" class="form-control" placeholder="e.g. 10:00 AM" required />
+    </div>
+
+    <div class="form-group">
+        <label>Appointment Date</label>
+        <input type="date" asp-for="AppointmentDate" class="form-control" required />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Book Appointment</button>
+</form>
+
+@if (ViewBag.Msg != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Msg <br />
+        Status: @Model.Status
+    </div>
+}

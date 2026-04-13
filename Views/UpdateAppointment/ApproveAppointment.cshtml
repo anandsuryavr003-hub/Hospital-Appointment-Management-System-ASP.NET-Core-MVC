@@ -1,0 +1,22 @@
+﻿@model List<Core_Project.Models.Appointment>
+
+@foreach (var a in Model)
+{
+    <tr>
+        <td>@a.User_ID</td>
+        <td>@a.SlotTime</td>
+        <td>@a.AppointmentDate</td>
+        <td>@a.Status</td>
+        <td>
+            @if (a.Status == "Pending")
+            {
+                <a href="/Doctor/ApproveAppointment?id=@a.Appointment_ID&status=Approved" class="btn btn-success btn-sm">Approve</a>
+                <a href="/Doctor/ApproveAppointment?id=@a.Appointment_ID&status=Rejected" class="btn btn-danger btn-sm">Reject</a>
+            }
+            else
+            {
+                <span>@a.Status</span>
+            }
+        </td>
+    </tr>
+}

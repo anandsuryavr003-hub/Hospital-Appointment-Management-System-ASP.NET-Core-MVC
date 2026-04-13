@@ -1,0 +1,52 @@
+﻿@model Core_Project.Models.DoctorInsert
+<form asp-action="DoctorInsert_Click" method="post">
+
+
+    <div class="form-group">
+        <label>Doctor Name</label>
+        <input asp-for="docname" class="form-control" />
+        <span asp-validation-for="docname" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Speciality</label>
+        <input asp-for="speciality" class="form-control" />
+        <span asp-validation-for="speciality" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Experience</label>
+        <input asp-for="experience" class="form-control" />
+        <span asp-validation-for="experience" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Contact</label>
+        <input asp-for="contact" class="form-control" />
+        <span asp-validation-for="contact" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label>Username</label>
+        <input asp-for="username" class="form-control" />
+        <span asp-validation-for="username" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="password" type="password" class="form-control" />
+        <span asp-validation-for="password" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Insert</button>
+
+    <br /><br />
+
+    <h4 style="color: green;">@Model?.message</h4>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

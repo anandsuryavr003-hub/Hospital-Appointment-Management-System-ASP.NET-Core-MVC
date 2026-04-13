@@ -1,0 +1,27 @@
+﻿@model Core_Project.Models.Login
+
+<h2>Login</h2>
+
+<form asp-action="Login_Click" method="post">
+
+    <div class="form-group">
+        <label>Username</label>
+        <input asp-for="username" class="form-control" />
+        <span asp-validation-for="username" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="password" type="password" class="form-control" />
+        <span asp-validation-for="password" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Login</button>
+
+    <br /><br />
+
+    <h4 style="color:red">@Model?.message</h4>
+
+</form>

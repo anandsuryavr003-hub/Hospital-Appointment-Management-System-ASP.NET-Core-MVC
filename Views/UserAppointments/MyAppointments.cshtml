@@ -1,0 +1,22 @@
+﻿@model List<Core_Project.Models.Appointment>
+
+<h2>My Appointments</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Doctor ID</th>
+        <th>Slot Time</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Doctor_ID</td>
+            <td>@a.SlotTime</td>
+            <td>@a.AppointmentDate</td>
+            <td>@a.Status</td>
+        </tr>
+    }
+</table>
